@@ -31,9 +31,9 @@ class GiftController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|min:3|max:50',
-            'url' => 'required|url|regex:/^https?:\/\//',
+            'url' => 'nullable|url:http,https',
             'details' => 'nullable|string',
-            'price' => 'required|numeric|regex:/^\d+(\.\d{1,2})?$/'
+            'price' => 'required|decimal:0,2'
         ]);
 
         Gift::create($validated);
@@ -64,9 +64,9 @@ class GiftController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|min:3|max:50',
-            'url' => 'required|url|regex:/^https?:\/\//',
+            'url' => 'nullable|url:http,https',
             'details' => 'nullable|string',
-            'price' => 'required|numeric|regex:/^\d+(\.\d{1,2})?$/'
+            'price' => 'required|decimal:0,2'
         ]);
 
         $gift->update($validated);
@@ -77,8 +77,9 @@ class GiftController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Gift $gift)
     {
-        //
+        $gift->delete();
+        return redirect()->route('gifts.index');
     }
 }

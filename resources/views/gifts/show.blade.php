@@ -1,8 +1,9 @@
+@extends('layouts.app')
+
+@section('content')
 <h1>{{ $gift->name }}</h1>
 
-@if($gift->price)
-    <p>Prix : {{ $gift->price }} €</p>
-@endif
+<p>Prix : {{ $gift->price }} €</p>
 
 @if($gift->url)
     <p><a href="{{ $gift->url }}">Voir le produit</a></p>
@@ -11,3 +12,6 @@
 @if($gift->details)
     <p>{{ $gift->details }}</p>
 @endif
+
+<a href="{{ route('gifts.index') }}">Retour à la liste</a>
+@endsection
